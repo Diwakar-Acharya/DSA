@@ -34,14 +34,27 @@
 #             n = new_num
 
 #         return True
-
 class Solution:
     def isHappy(self, n: int) -> bool:
-        def next_num(x:int) -> int:
-            return sum(int(d) ** 2 for d in str(x))
+        while n > 1:
+            total = n
+            res = 0
+            while total != 0:
+                res = (total % 10) ** 2 + res
+                total = total // 10
+            
+            n = res
+            if (n == 4):
+                return False
         
-        slow, fast = n, next_num(n)
-        while fast != 1 and slow != fast:
-            slow = next_num(slow)
-            fast = next_num(next_num(fast))
-        return fast == 1
+        return True
+# class Solution:
+#     def isHappy(self, n: int) -> bool:
+#         def next_num(x:int) -> int:
+#             return sum(int(d) ** 2 for d in str(x))
+        
+#         slow, fast = n, next_num(n)
+#         while fast != 1 and slow != fast:
+#             slow = next_num(slow)
+#             fast = next_num(next_num(fast))
+#         return fast == 1
