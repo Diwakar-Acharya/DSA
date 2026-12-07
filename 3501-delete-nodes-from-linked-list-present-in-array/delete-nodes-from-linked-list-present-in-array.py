@@ -1,15 +1,17 @@
 class Solution:
     def modifiedList(self, nums: List[int], head: Optional[ListNode]) -> Optional[ListNode]:
-        dummy=ListNode(0)
-        dummy.next=head
-        nums=set(nums)
-        prev=dummy
-        current=head
-        while current:
-            if current.val in nums:
-                prev.next=current.next
-                current=current.next
+        nums = set(nums)
+        dummy = ListNode(0, head)
+
+        prev = dummy
+        cur = head
+
+        while cur:
+            if cur.val in nums:
+                cur = prev.next.next
+                prev.next = cur
             else:
-                prev=current
-                current=current.next
+                cur = cur.next
+                prev = prev.next
+
         return dummy.next
